@@ -1,6 +1,7 @@
 const COOKIE_NAME = "fusion_customer";
 const encoder = new TextEncoder();
-const ITERATIONS = 210000;
+// Cloudflare Workers rejects PBKDF2 requests above 100,000 iterations.
+const ITERATIONS = 100000;
 
 function toBase64Url(bytes) {
   let binary = "";
