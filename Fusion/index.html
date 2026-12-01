@@ -777,6 +777,48 @@ footer {
     letter-spacing: 1px;
     margin: 12px 0 8px;
 }
+.payment-file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+    border: 0;
+}
+.attach-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 150px;
+    padding: 14px 22px;
+    margin: 4px 0 12px;
+    border: 1px solid var(--accent);
+    border-radius: 7px;
+    background: var(--accent);
+    color: #080808;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 5px 16px rgba(245, 241, 232, .12);
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.attach-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(245, 241, 232, .2);
+    background: #fff;
+}
+.attach-button:active { transform: translateY(0); }
+.attach-icon { font-size: 19px; line-height: 1; font-weight: 500; }
+.payment-file-input:focus-visible + .attach-button {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+}
 #paymentScreenshots { padding: 10px; }
 #paymentProofStatus { color: #aaa; font-size: 10px; line-height: 1.6; margin-top: 8px; }
 #paymentProofPreview {
@@ -1220,7 +1262,11 @@ header { width: 100%; min-width: 0; gap: 12px; }
                 <label>VODAFONE CASH WALLET NUMBER</label>
                 <strong class="wallet-number" id="vodafoneWalletNumber">Number will be added soon</strong>
                 <label for="paymentScreenshots">PAYMENT SCREENSHOT(S) *</label>
-                <input id="paymentScreenshots" type="file" accept="image/*" multiple>
+                <input id="paymentScreenshots" class="payment-file-input" type="file" accept="image/*" multiple aria-describedby="paymentProofStatus">
+                <label class="attach-button" for="paymentScreenshots">
+                    <span class="attach-icon" aria-hidden="true">＋</span>
+                    <span>ATTACH</span>
+                </label>
                 <p>Upload up to 3 clear screenshots. Images are resized before upload.</p>
                 <div id="paymentProofStatus" aria-live="polite"></div>
                 <div id="paymentProofPreview"></div>
