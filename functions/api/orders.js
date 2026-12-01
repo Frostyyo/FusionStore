@@ -105,11 +105,11 @@ export async function onRequestPost({ request, env }) {
   try {
     await env.DB.prepare(
       `INSERT INTO orders
-       (id, customer_id, created_at, customer_name, phone, address, notes, items_json, status, payment_method, payment_proof_json)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?)`,
+       (id, customer_id, created_at, customer_name, phone, address, notes, items_json, status, payment_method, payment_proof_json, payment_proof_count)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?)`,
     ).bind(
       id, customerId, createdAt, customerName, phone, address, notes,
-      JSON.stringify(items), paymentMethod, JSON.stringify(paymentProofs)
+      JSON.stringify(items), paymentMethod, JSON.stringify(paymentProofs), paymentProofs.length
     ).run();
   } catch {
     return json({ error: "We could not save your order. Please check that the latest database migration has been applied, then try again." }, 500);
