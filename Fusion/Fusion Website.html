@@ -716,6 +716,62 @@ footer {
     color: #ddd;
 }
 
+
+.payment-instructions {
+    border: 1px solid #3b3b3b;
+    background: #171717;
+    padding: 16px;
+    margin: 12px 0 18px;
+}
+.payment-instructions[hidden] { display: none !important; }
+.payment-instructions p {
+    color: #bbb;
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 0 0 12px;
+}
+.wallet-number {
+    display: block;
+    padding: 13px;
+    margin: 10px 0 15px;
+    background: #080808;
+    border: 1px dashed #777;
+    color: var(--accent);
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+.payment-instructions label {
+    display: block;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin: 12px 0 8px;
+}
+#paymentScreenshots { padding: 10px; }
+#paymentProofStatus { color: #aaa; font-size: 10px; line-height: 1.6; margin-top: 8px; }
+#paymentProofPreview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+}
+.payment-proof-preview img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 1px solid #444;
+}
+.payment-proof-preview span {
+    display: block;
+    color: #aaa;
+    font-size: 9px;
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+}
+
 .payment-note {
     font-size: 10px;
     color: #999;
@@ -1125,12 +1181,21 @@ header { width: 100%; min-width: 0; gap: 12px; }
 
             <div class="form-group">
                 <label>PAYMENT METHOD</label>
-                <select name="payment" required>
+                <select name="payment" id="paymentMethod" required>
                     <option value="Cash on Delivery">Cash on Delivery</option>
-                    <option value="Online Payment (not connected)">
-                        Online Payment (not connected)
-                    </option>
+                    <option value="Vodafone Cash">Vodafone Cash</option>
                 </select>
+            </div>
+
+            <div class="payment-instructions" id="vodafoneCashInstructions" hidden>
+                <p>Send the exact order total to this Vodafone Cash wallet. Your order will be reviewed after you upload the transfer screenshot.</p>
+                <label>VODAFONE CASH WALLET NUMBER</label>
+                <strong class="wallet-number" id="vodafoneWalletNumber">Number will be added soon</strong>
+                <label for="paymentScreenshots">PAYMENT SCREENSHOT(S) *</label>
+                <input id="paymentScreenshots" type="file" accept="image/*" multiple>
+                <p>Upload up to 3 clear screenshots. Images are resized before upload.</p>
+                <div id="paymentProofStatus" aria-live="polite"></div>
+                <div id="paymentProofPreview"></div>
             </div>
 
             <div class="form-group">
@@ -1139,12 +1204,11 @@ header { width: 100%; min-width: 0; gap: 12px; }
             </div>
 
             <p class="payment-note">
-                This is a demo checkout. No payment is collected and
-                no order is sent to a store server until backend integration.
+                Vodafone Cash payments are checked manually. Your order stays pending until the transfer is verified.
             </p>
 
             <button type="submit" class="checkout-btn">
-                CONFIRM DEMO ORDER
+                PLACE ORDER
             </button>
 
         </form>
@@ -1546,6 +1610,139 @@ phoneInput.addEventListener("input", function() {
     this.value = this.value.replace(/\D/g, "").slice(0, 11);
 });
 
+// VODAFONE CASH PAYMENT
+// The wallet number will be filled in after it is provided.
+const VODAFONE_CASH_NUMBER = "";
+const MAX_PAYMENT_SCREENSHOTS = 3;
+const MAX_SCREENSHOT_DATA_LENGTH = 1350000;
+let paymentScreenshotPayloads = [];
+let isPreparingPaymentProofs = false;
+
+const paymentMethodSelect = document.getElementById("paymentMethod");
+const paymentScreenshotsInput = document.getElementById("paymentScreenshots");
+const paymentProofStatus = document.getElementById("paymentProofStatus");
+const paymentProofPreview = document.getElementById("paymentProofPreview");
+const vodafoneWalletNumber = document.getElementById("vodafoneWalletNumber");
+
+function updatePaymentFields() {
+    const isVodafoneCash = paymentMethodSelect.value === "Vodafone Cash";
+    document.getElementById("vodafoneCashInstructions").hidden = !isVodafoneCash;
+    paymentScreenshotsInput.required = isVodafoneCash;
+    vodafoneWalletNumber.textContent = VODAFONE_CASH_NUMBER || "Number will be added soon";
+
+    if (!isVodafoneCash) {
+        paymentScreenshotsInput.value = "";
+        paymentScreenshotPayloads = [];
+        paymentProofPreview.replaceChildren();
+        paymentProofStatus.textContent = "";
+    }
+}
+
+function readBlobAsDataUrl(blob) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error("Could not read one of the screenshots."));
+        reader.readAsDataURL(blob);
+    });
+}
+
+async function compressPaymentScreenshot(file) {
+    if (!file.type || !file.type.startsWith("image/")) {
+        throw new Error("Please select image files only.");
+    }
+
+    let bitmap;
+    try {
+        bitmap = await createImageBitmap(file);
+    } catch {
+        throw new Error("This image format could not be read. Please use JPG or PNG.");
+    }
+
+    let scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+    let quality = 0.82;
+    let blob = null;
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("2d");
+
+    for (let attempt = 0; attempt < 8; attempt++) {
+        canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+        canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+        context.clearRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+
+        blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", quality));
+        if (blob && blob.size <= 320000) break;
+
+        quality = Math.max(0.48, quality - 0.06);
+        if (attempt % 2 === 1) scale *= 0.85;
+    }
+
+    if (bitmap.close) bitmap.close();
+    if (!blob || blob.size > 350000) {
+        throw new Error("A screenshot is too large after compression. Please choose a smaller image.");
+    }
+
+    return {
+        name: String(file.name || "payment-screenshot.jpg").slice(0, 100),
+        data: await readBlobAsDataUrl(blob)
+    };
+}
+
+paymentMethodSelect.addEventListener("change", updatePaymentFields);
+updatePaymentFields();
+
+paymentScreenshotsInput.addEventListener("change", async function() {
+    const files = Array.from(this.files || []);
+    paymentScreenshotPayloads = [];
+    paymentProofPreview.replaceChildren();
+
+    if (files.length > MAX_PAYMENT_SCREENSHOTS) {
+        this.value = "";
+        paymentProofStatus.textContent = "Please choose no more than 3 screenshots.";
+        showToast("MAXIMUM 3 SCREENSHOTS!");
+        return;
+    }
+
+    if (!files.length) {
+        paymentProofStatus.textContent = "";
+        return;
+    }
+
+    isPreparingPaymentProofs = true;
+    paymentProofStatus.textContent = "Preparing screenshots...";
+    try {
+        let totalLength = 0;
+        for (const file of files) {
+            const proof = await compressPaymentScreenshot(file);
+            totalLength += proof.data.length;
+            if (totalLength > MAX_SCREENSHOT_DATA_LENGTH) {
+                throw new Error("The screenshots are too large together. Please choose fewer or smaller images.");
+            }
+            paymentScreenshotPayloads.push(proof);
+
+            const preview = document.createElement("div");
+            preview.className = "payment-proof-preview";
+            const image = document.createElement("img");
+            image.src = proof.data;
+            image.alt = proof.name;
+            const name = document.createElement("span");
+            name.textContent = proof.name;
+            preview.append(image, name);
+            paymentProofPreview.append(preview);
+        }
+        paymentProofStatus.textContent = paymentScreenshotPayloads.length + " screenshot(s) ready.";
+    } catch (error) {
+        paymentScreenshotPayloads = [];
+        paymentScreenshotsInput.value = "";
+        paymentProofPreview.replaceChildren();
+        paymentProofStatus.textContent = error.message;
+        showToast(error.message);
+    } finally {
+        isPreparingPaymentProofs = false;
+    }
+});
+
 function isValidEgyptianPhone(phone) {
     return /^01[0125][0-9]{8}$/.test(phone);
 }
@@ -1568,6 +1765,23 @@ async function placeOrder(event) {
         showToast("ENTER A VALID 11-DIGIT EGYPTIAN NUMBER!");
         phoneInput.focus();
         return;
+    }
+
+    const paymentMethod = String(form.get("payment") || "Cash on Delivery");
+    if (paymentMethod === "Vodafone Cash") {
+        if (!VODAFONE_CASH_NUMBER) {
+            showToast("VODAFONE CASH NUMBER IS NOT SET YET!");
+            return;
+        }
+        if (isPreparingPaymentProofs) {
+            showToast("PLEASE WAIT FOR THE SCREENSHOTS TO FINISH.");
+            return;
+        }
+        if (paymentScreenshotPayloads.length === 0) {
+            showToast("PLEASE UPLOAD YOUR PAYMENT SCREENSHOT!");
+            paymentScreenshotsInput.focus();
+            return;
+        }
     }
 
     const latitude = document.getElementById("latitude").value;
@@ -1602,6 +1816,8 @@ async function placeOrder(event) {
             body: JSON.stringify({
                 customerName: String(form.get("name") || "").trim(),
                 phone,
+                paymentMethod,
+                paymentScreenshots: paymentMethod === "Vodafone Cash" ? paymentScreenshotPayloads : [],
                 address: String(form.get("governorate") || "") + " — " + String(form.get("address") || "").trim(),
                 notes,
                 items: cart.map(item => ({
@@ -1632,6 +1848,10 @@ async function placeOrder(event) {
         updateCart();
         closeCheckout();
         event.target.reset();
+        paymentScreenshotPayloads = [];
+        paymentProofPreview.replaceChildren();
+        paymentProofStatus.textContent = "";
+        updatePaymentFields();
 
         document.getElementById("latitude").value = "";
         document.getElementById("longitude").value = "";
