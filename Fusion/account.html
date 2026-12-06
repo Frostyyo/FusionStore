@@ -157,7 +157,7 @@
   }
   async function finishAuth(data) {
     if(returnToCheckout) {
-      location.href="/?checkout=1";
+      location.href="/shop.html?checkout=1";
       return;
     }
     await openDashboard(data.user);
