@@ -413,6 +413,62 @@
     .product-info h3 { margin: 0; font-size: 12px; font-weight: 800; }
     .product-info p { margin: 6px 0 0; color: var(--muted); font-size: 11px; }
     .product-price { flex: 0 0 auto; font-size: 12px; font-weight: 900; white-space: nowrap; }
+    .coming-soon-panel {
+      min-height: 300px;
+      padding: 56px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      color: var(--ink);
+    }
+    .coming-soon-panel .section-kicker { margin-bottom: 18px; }
+    .coming-soon-panel h3 {
+      margin: 0;
+      font-size: clamp(30px, 5vw, 58px);
+      line-height: .98;
+      letter-spacing: -.055em;
+      font-weight: 900;
+    }
+    .coming-soon-panel h3 span { color: var(--blue); }
+    .coming-soon-panel p {
+      max-width: 480px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+    .hero-coming {
+      position: absolute;
+      inset: 17% 12%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      border: 1px solid rgba(9,10,12,.14);
+      background: rgba(248,247,244,.72);
+    }
+    .hero-coming span {
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: .2em;
+      color: var(--muted);
+    }
+    .hero-coming img {
+      width: clamp(105px, 16vw, 170px);
+      height: clamp(105px, 16vw, 170px);
+      object-fit: contain;
+    }
+    .hero-coming strong {
+      font-size: clamp(27px, 4vw, 45px);
+      line-height: .9;
+      letter-spacing: -.06em;
+      text-align: center;
+    }
     .featured-bottom { display: flex; justify-content: center; margin-top: 42px; }
 
     .manifesto {
@@ -656,16 +712,14 @@
           </div>
         </div>
 
-        <div class="hero-art" aria-label="A selection of FUSION products">
-          <div class="art-note">The FUSION edit</div>
-          <div class="art-main">
-            <img src="61EkpXRxZHL._AC_SX569_.jpg" alt="Black FUSION hoodie">
+        <div class="hero-art" aria-label="FUSION brand artwork">
+          <div class="art-note">THE NEXT CHAPTER</div>
+          <div class="hero-coming">
+            <span>FUSION / NEW COLLECTION</span>
+            <img src="Logo.png" alt="FUSION emblem">
+            <strong>COMING<br>SOON.</strong>
           </div>
-          <div class="art-side">
-            <img src="712iToZlutL._AC_SL1500_.jpg" alt="Black winter touch-screen gloves">
-          </div>
-          <div class="hero-symbol"><img src="Logo.png" alt=""></div>
-          <div class="art-index">01 / CLOTHING — ACCESSORIES — LIFESTYLE</div>
+          <div class="art-index">CLOTHING — ACCESSORIES — LIFESTYLE</div>
         </div>
       </div>
     </section>
@@ -707,68 +761,24 @@
       <div class="wrap">
         <div class="section-heading">
           <div>
-            <span class="section-kicker">A first look</span>
-            <h2>IN THE FUSION MIX.</h2>
+            <span class<section class="section featured" id="featured">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">A fresh start</span>
+            <h2>THE NEXT FUSION DROP.</h2>
           </div>
-          <p>A few pieces from the current collection. Head to the store to explore everything available.</p>
+          <p>We're preparing something new. The current collection has been cleared while we get the next pieces ready.</p>
         </div>
-
-        <div class="product-grid">
-          <a class="product-card" href="/shop.html#shop">
-            <div class="product-image">
-              <span class="product-tag">BEST SELLER</span>
-              <img src="712iToZlutL._AC_SL1500_.jpg" alt="Black winter touch-screen gloves" loading="lazy">
-            </div>
-            <div class="product-info">
-              <div><h3>Winter Touch Gloves</h3><p>Clothing</p></div>
-              <span class="product-price">EGP 450</span>
-            </div>
-          </a>
-
-          <a class="product-card" href="/shop.html#shop">
-            <div class="product-image">
-              <span class="product-tag">NEW</span>
-              <img src="61EkpXRxZHL._AC_SX569_.jpg" alt="Premium black hoodie" loading="lazy">
-            </div>
-            <div class="product-info">
-              <div><h3>Premium Black Hoodie</h3><p>Clothing</p></div>
-              <span class="product-price">EGP 850</span>
-            </div>
-          </a>
-
-          <a class="product-card" href="/shop.html#shop">
-            <div class="product-image">
-              <span class="product-tag">NEW</span>
-              <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700" alt="Minimal wrist watch" loading="lazy">
-            </div>
-            <div class="product-info">
-              <div><h3>Minimal Wrist Watch</h3><p>Accessories</p></div>
-              <span class="product-price">EGP 950</span>
-            </div>
-          </a>
-
-          <a class="product-card" href="/shop.html#shop">
-            <div class="product-image">
-              <span class="product-tag">NEW</span>
-              <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=700" alt="Premium backpack" loading="lazy">
-            </div>
-            <div class="product-info">
-              <div><h3>Premium Backpack</h3><p>Accessories</p></div>
-              <span class="product-price">EGP 1,100</span>
-            </div>
-          </a>
-        </div>
-
-        <div class="featured-bottom">
-          <a class="button-primary" href="/shop.html#shop">Visit the store <span class="button-arrow">↗</span></a>
+        <div class="coming-soon-panel">
+          <span class="section-kicker">FUSION / 01</span>
+          <h3>NEW COLLECTION<br><span>COMING SOON.</span></h3>
+          <p>No products are available right now. Check back soon for the next collection.</p>
         </div>
       </div>
     </section>
 
-    <section class="manifesto">
-      <div class="wrap manifesto-inner">
-        <span class="section-kicker">The FUSION point of view</span>
-        <h2>LESS NOISE.<br><span>MORE YOU.</span></h2>
+U.</span></h2>
         <div class="manifesto-bottom">
           <p>Style is personal. It can be simple, expressive, unexpected or all three. FUSION brings different worlds together so you can choose your own combination.</p>
           <a class="button-primary button-light" href="/shop.html#shop">Find your mix <span class="button-arrow">↗</span></a>
