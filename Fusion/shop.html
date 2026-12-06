@@ -1298,72 +1298,7 @@ header { width: 100%; min-width: 0; gap: 12px; }
 
 // PRODUCT DATABASE
 
-const products = [
-    {
-        id: 1,
-        name: "WESTWOOD FOX Winter Thermal Gloves Windproof Running Gloves Touch Screen Warm Anti Slip Silicone Cycling Gloves for Men Women,Elastic Cuff for Driving, Ski Running Football Sports",
-        price: 450,
-        category: "Clothing",
-        tag: "BEST SELLER",
-        image: "712iToZlutL._AC_SL1500_.jpg"
-    },
-    {
-        id: 2,
-        name: "Premium Black Hoodie",
-        price: 850,
-        category: "Clothing",
-        tag: "NEW",
-        image: "61EkpXRxZHL._AC_SX569_.jpg"
-    },
-    {
-        id: 3,
-        name: "Classic Street Jacket",
-        price: 1200,
-        category: "Clothing",
-        tag: "LIMITED",
-        image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600"
-    },
-    {
-        id: 4,
-        name: "Minimal Wrist Watch",
-        price: 950,
-        category: "Accessories",
-        tag: "NEW",
-        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"
-    },
-    {
-        id: 5,
-        name: "Classic Sunglasses",
-        price: 550,
-        category: "Accessories",
-        tag: "POPULAR",
-        image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600"
-    },
-    {
-        id: 6,
-        name: "Premium Backpack",
-        price: 1100,
-        category: "Accessories",
-        tag: "NEW",
-        image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600"
-    },
-    {
-        id: 7,
-        name: "Minimal Coffee Mug",
-        price: 250,
-        category: "Lifestyle",
-        tag: "ESSENTIAL",
-        image: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=600"
-    },
-    {
-        id: 8,
-        name: "Modern Room Lamp",
-        price: 750,
-        category: "Lifestyle",
-        tag: "NEW",
-        image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600"
-    }
-];
+const products = [];
 
 let cart = (() => {
     try {
@@ -1403,7 +1338,7 @@ function renderProducts() {
     container.innerHTML = "";
 
     if (filtered.length === 0) {
-        container.innerHTML = '<div class="no-products">NO PRODUCTS FOUND.</div>';
+        container.innerHTML = '<div class="no-products">THE NEXT FUSION COLLECTION IS COMING SOON.</div>';
         return;
     }
 
@@ -1436,14 +1371,11 @@ function setCategory(category, button) {
     currentCategory = category;
 
     document.querySelectorAll(".filter-btn").forEach(btn => {
-        btn.classList.remove("active");
-    });
-
-    if (button) {
-        button.classList.add("active");
-    } else {
-        document.querySelectorAll(".filter-btn").forEach(btn => {
-            if (btn.textContent.trim() === category.toUpperCase()) {
+        btn.let cart = [];
+try {
+    // Clear products saved in older browser sessions; the old catalogue is no longer active.
+    sessionStorage.removeItem("fusion_cart");
+} catch (_) {}m() === category.toUpperCase()) {
                 btn.classList.add("active");
             }
         });
