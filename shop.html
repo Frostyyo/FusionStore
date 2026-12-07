@@ -1299,7 +1299,16 @@ header { width: 100%; min-width: 0; gap: 12px; }
 
 // PRODUCT DATABASE
 
-const products = [];
+const products = [
+    {
+        id: 1,
+        name: "FUSION Sample T-Shirt",
+        category: "New Arrivals",
+        price: 199,
+        tag: "TEST PRODUCT",
+        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=900&auto=format&fit=crop&q=85"
+    }
+];
 
 let cart = (() => {
     try {
@@ -1372,15 +1381,11 @@ function setCategory(category, button) {
     currentCategory = category;
 
     document.querySelectorAll(".filter-btn").forEach(btn => {
-        btn.let cart = [];
-try {
-    // Clear products saved in older browser sessions; the old catalogue is no longer active.
-    sessionStorage.removeItem("fusion_cart");
-} catch (_) {}m() === category.toUpperCase()) {
-                btn.classList.add("active");
-            }
-        });
-    }
+        const isActive = button
+            ? btn === button
+            : btn.textContent.trim().toUpperCase() === category.toUpperCase();
+        btn.classList.toggle("active", isActive);
+    });
 
     renderProducts();
 }
