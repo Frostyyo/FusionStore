@@ -2,6 +2,8 @@
   "use strict";
 
   const translations = {
+    "FUSION — Beyond Ordinary": "FUSION — خارج المألوف",
+    "Shop FUSION | Clothing, Accessories & Lifestyle": "متجر FUSION | أزياء وإكسسوارات وأسلوب حياة",
     "YOUR STYLE. YOUR RULES.": "أسلوبك. اختياراتك.",
     "WELCOME TO FUSION.": "مرحبًا بك في FUSION.",
     "Categories": "التصنيفات",
