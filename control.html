@@ -215,5 +215,6 @@
   $("today").textContent = new Date().toLocaleDateString(undefined, {day:"numeric",month:"short",year:"numeric"});
   api("/api/admin/orders").then(data => { allOrders = data.orders || []; showDashboard(); loadOrders(); }).catch(() => showLogin());
 </script>
+  <script src="/language.js"></script>
 </body>
 </html>
