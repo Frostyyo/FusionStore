@@ -1094,10 +1094,10 @@ header { width: 100%; min-width: 0; gap: 12px; }
 
     <div class="shop-tools">
         <div class="filters">
-            <button class="filter-btn active" onclick="setCategory('All',this)">ALL</button>
-            <button class="filter-btn" onclick="setCategory('New Arrivals',this)">NEW ARRIVALS</button>
-            <button class="filter-btn" onclick="setCategory('Accessories',this)">ACCESSORIES</button>
-            <button class="filter-btn" onclick="setCategory('Lifestyle',this)">LIFESTYLE</button>
+            <button class="filter-btn active" data-category="All" onclick="setCategory('All',this)">ALL</button>
+            <button class="filter-btn" data-category="New Arrivals" onclick="setCategory('New Arrivals',this)">NEW ARRIVALS</button>
+            <button class="filter-btn" data-category="Accessories" onclick="setCategory('Accessories',this)">ACCESSORIES</button>
+            <button class="filter-btn" data-category="Lifestyle" onclick="setCategory('Lifestyle',this)">LIFESTYLE</button>
         </div>
 
         <input type="search" class="search" id="search"
@@ -1381,10 +1381,7 @@ function setCategory(category, button) {
     currentCategory = category;
 
     document.querySelectorAll(".filter-btn").forEach(btn => {
-        const isActive = button
-            ? btn === button
-            : btn.textContent.trim().toUpperCase() === category.toUpperCase();
-        btn.classList.toggle("active", isActive);
+        btn.classList.toggle("active", btn.dataset.category === category);
     });
 
     renderProducts();
@@ -1999,5 +1996,6 @@ if (new URLSearchParams(window.location.search).get("checkout") === "1") {
 
 </script>
 
+  <script src="/language.js"></script>
 </body>
 </html>
