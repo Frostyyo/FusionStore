@@ -68,7 +68,7 @@
   function hideMessage(id) { $(id).classList.add("hidden"); }
 
   function getDeliveryCoordinates(notes) {
-    const match = String(notes || "").match(/Delivery coordinates:\\s*(-?(?:\\d+\\.?\\d*|\\.\\d+)),\\s*(-?(?:\\d+\\.?\\d*|\\.\\d+))/i);
+    const match = String(notes || "").match(/Delivery coordinates:\s*(-?(?:\d+\.?\d*|\.\d+)),\s*(-?(?:\d+\.?\d*|\.\d+))/i);
     if (!match) return null;
     const latitude = Number(match[1]);
     const longitude = Number(match[2]);
@@ -79,8 +79,8 @@
 
   function notesWithoutCoordinates(notes) {
     return String(notes || "")
-      .replace(/\\s*\\|\\s*Delivery coordinates:\\s*-?(?:\\d+\\.?\\d*|\\.\\d+),\\s*-?(?:\\d+\\.?\\d*|\\.\\d+)/i, "")
-      .replace(/^Delivery coordinates:\\s*-?(?:\\d+\\.?\\d*|\\.\\d+),\\s*-?(?:\\d+\\.?\\d*|\\.\\d+)$/i, "")
+      .replace(/\s*\|\s*Delivery coordinates:\s*-?(?:\d+\.?\d*|\.\d+),\s*-?(?:\d+\.?\d*|\.\d+)/i, "")
+      .replace(/^Delivery coordinates:\s*-?(?:\d+\.?\d*|\.\d+),\s*-?(?:\d+\.?\d*|\.\d+)$/i, "")
       .trim();
   }
 
