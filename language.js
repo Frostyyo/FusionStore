@@ -189,6 +189,7 @@
     "Could not place your order.": "تعذّر إرسال طلبك.",
     "Your order has been sent to FUSION.": "تم إرسال طلبك إلى FUSION.",
     "ADDED TO YOUR BAG!": "تمت إضافة المنتج إلى حقيبتك!",
+    "ORDER RECEIVED!": "تم استلام طلبك!",
     "PLEASE SELECT YOUR DELIVERY LOCATION!": "يرجى تحديد موقع التوصيل!",
     "PLEASE ENTER YOUR NAME!": "يرجى إدخال اسمك!",
     "PLEASE ENTER A VALID PHONE NUMBER!": "يرجى إدخال رقم هاتف صحيح!",
