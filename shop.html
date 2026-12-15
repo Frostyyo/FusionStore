@@ -155,6 +155,10 @@ nav a:hover { color: #777; }
     box-shadow: 0 7px 22px rgba(0,0,0,.22);
 }
 
+.icon-btn[hidden] {
+    display: none !important;
+}
+
 .icon-btn.cart-attention {
     animation: fusionCartAttention .7s ease 2;
 }
@@ -1087,7 +1091,7 @@ header { width: 100%; min-width: 0; gap: 12px; }
     </nav>
 
     <div class="header-actions">
-        <button class="icon-btn" id="cartButton" onclick="openCart()" aria-label="Shopping cart">
+        <button class="icon-btn" id="cartButton" onclick="openCart()" aria-label="Shopping cart" hidden>
             ♧ <span class="cart-count" id="cartCount">0</span>
         </button>
     </div>
@@ -1488,6 +1492,8 @@ function updateCart() {
     } catch (_) {}
 
     const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const cartButton = document.getElementById("cartButton");
+    if (cartButton) cartButton.hidden = count === 0;
 
     const total = cart.reduce(
         (sum, item) => sum + item.price * item.quantity, 0
