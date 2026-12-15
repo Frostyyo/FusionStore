@@ -1814,7 +1814,7 @@ async function placeOrder(event) {
     }
 
     const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-    const customerNotes = String(form.get("notes") || "").trim();
+    const customerNotes = String(form.get("notes") || "").trim().slice(0, 600);
     const notes = [
         customerNotes,
         "Payment: " + String(form.get("payment") || "Cash on Delivery"),
