@@ -125,12 +125,34 @@ nav a:hover { color: #777; }
     gap: 20px;
 }
 
+.header-actions {
+    width: 48px;
+    min-width: 48px;
+    min-height: 48px;
+    flex: 0 0 48px;
+}
+
 .icon-btn {
-    background: none;
-    border: 0;
+    position: fixed;
+    top: 17px;
+    inset-inline-end: max(18px, calc((100vw - 1240px) / 2 + 18px));
+    z-index: 60;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: #F5F1E8;
     color: #080808;
+    border: 1px solid rgba(0,0,0,.18);
+    border-radius: 50%;
+    box-shadow: 0 5px 18px rgba(0,0,0,.16);
     font-size: 23px;
-    position: relative;
+    position: fixed;
+}
+
+.icon-btn:hover {
+    background: #fff;
+    box-shadow: 0 7px 22px rgba(0,0,0,.22);
 }
 
 .icon-btn.cart-attention {
@@ -1022,9 +1044,17 @@ header { width: 100%; min-width: 0; gap: 12px; }
         letter-spacing: 1.5px; text-align: left;
     }
     header nav a:last-child { border-bottom: 0; }
-    .header-actions { flex: 0 0 auto; gap: 7px; }
-    .icon-btn { min-width: 34px; min-height: 40px; font-size: 22px; }
-    .cart-count { top: 0; right: -5px; }
+    .header-actions { flex: 0 0 44px; width: 44px; min-width: 44px; min-height: 44px; }
+    .icon-btn {
+        top: 11px;
+        inset-inline-end: 12px;
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        font-size: 22px;
+    }
+    .cart-count { top: -2px; right: -3px; }
 }
 @media (max-width: 360px) {
     .logo img { width: 125px; }
@@ -1416,7 +1446,7 @@ function addToCart(id) {
     }
 
     updateCart();
-    openCart();
+    showToast("ADDED TO YOUR BAG!");
 
     const cartButton = document.getElementById("cartButton");
     if (cartButton) {
