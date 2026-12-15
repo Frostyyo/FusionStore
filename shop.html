@@ -133,6 +133,21 @@ nav a:hover { color: #777; }
     position: relative;
 }
 
+.icon-btn.cart-attention {
+    animation: fusionCartAttention .7s ease 2;
+}
+
+@keyframes fusionCartAttention {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.22) rotate(-7deg); }
+    50% { transform: scale(1.08) rotate(7deg); }
+    75% { transform: scale(1.18) rotate(-4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .icon-btn.cart-attention { animation: none; }
+}
+
 .cart-count {
     position: absolute;
     top: -8px;
@@ -1042,7 +1057,7 @@ header { width: 100%; min-width: 0; gap: 12px; }
     </nav>
 
     <div class="header-actions">
-        <button class="icon-btn" onclick="openCart()" aria-label="Shopping cart">
+        <button class="icon-btn" id="cartButton" onclick="openCart()" aria-label="Shopping cart">
             ♧ <span class="cart-count" id="cartCount">0</span>
         </button>
     </div>
@@ -1401,7 +1416,14 @@ function addToCart(id) {
     }
 
     updateCart();
-    showToast("ADDED TO YOUR BAG!");
+    openCart();
+
+    const cartButton = document.getElementById("cartButton");
+    if (cartButton) {
+        cartButton.classList.remove("cart-attention");
+        void cartButton.offsetWidth;
+        cartButton.classList.add("cart-attention");
+    }
 }
 
 // CART CONTROLS
@@ -1865,13 +1887,7 @@ async function placeOrder(event) {
             throw new Error(result.error || "Could not place your order (" + response.status + ").");
         }
 
-        const orderNumber = "FUS-" + String(result.orderId || "").slice(0, 8).toUpperCase();
-        alert(
-            "ORDER RECEIVED!\\n\\n" +
-            "Order: " + orderNumber +
-            "\\nTotal: " + formatPrice(total) +
-            "\\nYour order has been sent to FUSION."
-        );
+        showToast("ORDER RECEIVED!");
 
         cart = [];
         updateCart();
