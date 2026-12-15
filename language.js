@@ -169,6 +169,7 @@
     "Payment screenshots": "صور إثبات الدفع",
     "Close": "إغلاق",
     "Search name, phone, order ID": "ابحث بالاسم أو الهاتف أو رقم الطلب",
+    "📍 Open customer location": "📍 افتح موقع العميل على الخريطة",
     "View screenshots": "عرض صور الإثبات",
     "Cancel & delete order": "إلغاء وحذف الطلب",
     "Cancelled (old order)": "ملغي (طلب قديم)",
